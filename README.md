@@ -1,1 +1,0 @@
-# a-quartic.co.uk
