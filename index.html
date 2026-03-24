@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Quartic Ltd</title>
+  <meta name="description" content="A Quartic Ltd delivers engineering, infrastructure, and advisory services with a focus on reliability, performance, and clarity.">
+  <link rel="icon" href="favicon.ico" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(255,255,255,0.06);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --line: rgba(255,255,255,0.12);
+      --accent: #38bdf8;
+      --max: 1080px;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.14), transparent 22%),
+        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(2, 6, 23, 0.6);
+      border-bottom: 1px solid var(--line);
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: transform 180ms ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .hero {
+      padding: 88px 0 64px;
+      position: relative;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.35;
+      pointer-events: none;
+      animation: floatBlob 8s ease-in-out infinite;
+    }
+
+    .hero::before {
+      width: 180px;
+      height: 180px;
+      background: rgba(56,189,248,0.18);
+      top: 20px;
+      left: 4%;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(34,197,94,0.12);
+      right: 5%;
+      top: 50px;
+      animation-delay: 1.8s;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      color: #03111f;
+      border: none;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56,189,248,0.28);
+    }
+
+    .hero-card {
+      padding: 24px;
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0));
+      animation: floatLogo 5.5s ease-in-out infinite;
+    }
+
+    .hero-logo-copy {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .section {
+      padding: 34px 0 18px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2vw, 2rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 22px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about {
+      padding: 24px;
+    }
+
+    .about p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact {
+      padding: 24px;
+      margin: 28px 0 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 24px 0 36px;
+      font-size: 0.95rem;
+      animation: fadeUp 0.8s ease both;
+      animation-delay: 0.4s;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .footnote {
+      opacity: 0.72;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .animate-in {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+    .delay-4 { animation-delay: 0.5s; }
+    .delay-5 { animation-delay: 0.65s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -10px, 0) scale(1.04); }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .animate-in {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="logo.svg" alt="A Quartic Ltd logo">
+        <div>A <span>Quartic</span> Ltd</div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow animate-in delay-1">Modern, reliable, straightforward</div>
+          <div class="hero-logo-wrap animate-in delay-2">
+            <img class="hero-logo" src="logo.svg" alt="A Quartic Ltd logo">
+          </div>
+          <h1 class="animate-in delay-3">Infrastructure, reliability, and digital systems - done properly.</h1>
+          <p class="animate-in delay-4">
+            A Quartic Ltd delivers high-quality engineering, infrastructure, and advisory services with a focus on reliability, performance, and clarity. We work with modern distributed systems, cloud platforms, and digital products.
+          </p>
+          <div class="cta-row animate-in delay-5">
+            <a class="btn btn-primary" href="mailto:info@a-quartic.co.uk">Get in touch</a>
+            <a class="btn btn-secondary" href="#services">View services</a>
+          </div>
+        </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head animate-in delay-1">
+          <h2>About</h2>
+        </div>
+        <div class="card about animate-in delay-2">
+          <p>
+            A Quartic Ltd is a UK-based technology company specialising in infrastructure, distributed systems, and high availability systems. We focus on building reliable, scalable, and efficient systems while maintaining clear communication and pragmatic execution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head animate-in delay-1">
+          <h2>Services</h2>
+          <p>Core areas of work.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card feature animate-in delay-2">
+            <h3>Infrastructure &amp; SRE</h3>
+            <p>Design, optimisation, and operation of high-availability systems, with a focus on performance, observability, and cost efficiency.</p>
+          </div>
+          <p></p>
+          <div class="card feature animate-in delay-3">
+            <h3>Consulting &amp; Delivery</h3>
+            <p>Technical leadership, architecture decisions, and delivery execution aligned with business outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card contact animate-in delay-2">
+          <div>
+            <h2 style="margin:0 0 6px;">Contact</h2>
+            <p>For enquiries, collaborations, or more information, please email us directly.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:info@a-quartic.co.uk">info@a-quartic.co.uk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 A Quartic Ltd. All rights reserved.</div>
+      <div style="margin-top: 10px;">
+        A Quartic Ltd - Registered in England and Wales<br>
+        Email: info@a-quartic.co.uk
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
